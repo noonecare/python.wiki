@@ -1,0 +1,9 @@
+# 装饰器/decorator
+
+### 函数用作装饰器
+
+
+### 类作为装饰器
+
+
+### functools.wraps 函数保证函数的属性（包括 docstring , annotations 等）不变

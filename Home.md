@@ -8,4 +8,5 @@ Welcome to the python wiki!
 
 
 - 容易误解的语法，比较有特点的语法
+> - [装饰器/decorator]()
 - 常用的一些包

@@ -1,5 +1,18 @@
 ### self document
 > - 软件工程中，提倡把文档和源码写在一起。这样方便同步源码和源码的说明。
-> - 为此提倡在源码中写段落文档。python 中段落文档由 """document""" 表示。
+> - 为此提倡在源码中写段落文档。python 中段落文档由 """document""" 表示。下面的代码演示了段落代码。
+```python
+# coding: utf-8
+"""
+这就是段落注释
+"""
+
+def greet():
+    print("hello")
+```
 
 ### 自动生成文档
+
+python 的官档是用 sphinx 工具生成的。pycharm 用 sphinx 生成文档非常简单 Tools-> Sphinx QuickStart 就会启动 sphinx 生成文档的 makefile, 然后在命令行执行 make html, 就能生成和 python 官档一样格式的文档。
+
+python 中 docstring 是会被自动生成到文档。而且 python 中的 docstring 可以自动被 pycharm view->Quick Document 显示出来。

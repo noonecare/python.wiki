@@ -16,3 +16,5 @@ def greet():
 python 的官档是用 sphinx 工具生成的。pycharm 用 sphinx 生成文档非常简单 Tools-> Sphinx QuickStart 就会启动 sphinx 生成文档的 makefile, 然后在命令行执行 make html, 就能生成和 python 官档一样格式的文档, 参见[视频](https://www.youtube.com/watch?v=LQ6pFgQXQ0Q)。
 
 python 中 docstring 是会被自动生成到文档。而且 python 中的 docstring 可以自动被 pycharm view->Quick Document 显示出来。
+
+使用 pycharm 时，把鼠标光标放在写文档的位置，Alt+Enter pycharm 会为你自动补上文档的框架，你需要往里面写具体的内容。

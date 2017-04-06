@@ -27,4 +27,8 @@ Welcome to the python wiki!
 >> - scrapy
 > - 打包： setuptools
 > - 调用外部程序： subprocess
+> - 数据库
+>> - sqlite
+>> - mysql
+>> - hive/impala
 

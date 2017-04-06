@@ -25,3 +25,5 @@ Welcome to the python wiki!
 >> - requests
 >> - scrapy
 > - 打包： setuptools
+> - 调用外部程序： subprocess
+

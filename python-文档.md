@@ -18,3 +18,10 @@ python 的官档是用 sphinx 工具生成的。pycharm 用 sphinx 生成文档�
 python 中 docstring 是会被自动生成到文档。而且 python 中的 docstring 可以自动被 pycharm view->Quick Document 显示出来。
 
 使用 pycharm 时，把鼠标光标放在写文档的位置，Alt+Enter pycharm 会为你自动补上文档的框架，你需要往里面写具体的内容。
+
+
+### 用 Pycharm 生成文档
+
+- 运行 Tools->Sphinx QuickStart, 会运行 sphinx 需要填一些配置。 这一步运行完后，会产生 source， build 文件夹， Makefile 文件。
+- 编辑 Run Configuration， 指明 command 为 html, Input 为上一步生成的 source 文件夹， target 会上一步生成的 build 文件夹。运行这个 task 会在 build 中产生文档。
+

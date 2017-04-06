@@ -11,6 +11,9 @@ Welcome to the python wiki!
 > - [装饰器/decorator](https://github.com/noonecare/python/wiki/%E8%A3%85%E9%A5%B0%E5%99%A8-decorator)
 
 ###  常用的一些包
+
+python 简单，很大部分原因，就在于有现成的包可用。相比于语法，良好的编程规范，已经熟悉常用的包更重要。
+
 > - webserver
 >> - [tornado](https://github.com/noonecare/python/blob/feature/webserver/webserver/tornado.md)
 >> - django

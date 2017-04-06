@@ -23,5 +23,6 @@ python 中 docstring 是会被自动生成到文档。而且 python 中的 docst
 ### 用 Pycharm 生成文档
 
 - 运行 Tools->Sphinx QuickStart, 会运行 sphinx 需要填一些配置。 这一步运行完后，会产生 source， build 文件夹， Makefile 文件。
+- 你可以修改 index.rst 文件， index.rst 是文档的 index 目录。
 - 编辑 Run Configuration， 指明 command 为 html, Input 为上一步生成的 source 文件夹， Output 会上一步生成的 build 文件夹。运行这个 task 会在 build 中产生文档。
 

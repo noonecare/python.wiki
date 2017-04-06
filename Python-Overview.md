@@ -12,7 +12,7 @@ Welcome to the python wiki!
 
 ###  常用的一些包
 
-python 简单，很大部分原因，就在于有现成的包可用。相比于语法，良好的编程规范，已经熟悉常用的包更重要。
+python 简单，很大部分原因，就在于有现成的包可用。相比于语法，良好的编程规范，以及熟悉常用的包更重要。
 
 > - webserver
 >> - [tornado](https://github.com/noonecare/python/blob/feature/webserver/webserver/tornado.md)

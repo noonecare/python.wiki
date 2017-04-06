@@ -24,3 +24,4 @@ Welcome to the python wiki!
 >> - urllib
 >> - requests
 >> - scrapy
+> - 打包： setuptools

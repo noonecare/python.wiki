@@ -13,3 +13,14 @@ Welcome to the python wiki!
 > - webserver
 >> - [tornado](https://github.com/noonecare/python/blob/feature/webserver/webserver/tornado.md)
 >> - django
+
+> - 数据分析： pandas
+> - 科学计算: numpy
+> - 事件驱动： twisted
+> - 读取配置文件： configparser
+> - 读取命令行： argparser
+> - 记日志: logging
+> - 爬虫：
+>> - urllib
+>> - requests
+>> - scrapy

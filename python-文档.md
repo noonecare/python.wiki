@@ -33,7 +33,7 @@ python sphinx-quickstart.py
 ```shell
 sphinx-quickstart.exe
 ```
-回答一系列有关配置的文件，会生成文档的框架，特别的有文档的配置文件 conf.py, 文档的首页 index.rst, 由 rst 转成其他格式（比如 html 格式） 的 Makefile 文件
+回答一系列有关配置的文件（最重要的是要 autodoc 选 yes, 生成 makefile 选 yes），会生成文档的框架，特别的有文档的配置文件 conf.py, 文档的首页 index.rst, 由 rst 转成其他格式（比如 html 格式） 的 Makefile 文件
 
 ##### 生成 html 文档
 

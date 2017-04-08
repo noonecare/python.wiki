@@ -11,7 +11,7 @@ def greet():
     print("hello")
 ```
 
-### 自动生成文档
+### [自动生成文档](https://www.youtube.com/watch?v=LQ6pFgQXQ0Q)
 ##### 生成 api 文档，执行
 
 ```shell
@@ -52,9 +52,11 @@ Pycharm 为上面的过程提供了可视化的配置窗口（虽然比较鸡肋
 - 编辑一个 sphinx task （等价于执行 make）,  command 设为 html（相当于执行 make html）， 输出路径设为 build（会把生成的 html 放到 build 目录下）， Before Launch 添加 generate-api-doc run task
 - 点击运行 sphinx task, 生成文档。
 
+关于 sphinx 要说一点是， sphinx 生成的文档是 rst（生成 html 是执行的 make html 命令）， 你要手动去修改文档，就需要去修改 rst 文档。rst 文档有点像 markdown, 更多的信息我就不知道了。
 
 
-就能生成和 python 官档一样格式的文档, 参见[视频](https://www.youtube.com/watch?v=LQ6pFgQXQ0Q)。参见[sphinx官档](http://www.sphinx-doc.org/en/stable/) 可以了解更多信息，不过我认为，重要的是在源码中把docstring 写好。
+##### 我认为，重要的是在源码中把docstring 写好。
+
 
 
 

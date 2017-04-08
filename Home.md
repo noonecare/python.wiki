@@ -11,7 +11,7 @@ Welcome to the python wiki!
 > - [装饰器/decorator](https://github.com/noonecare/python/wiki/%E8%A3%85%E9%A5%B0%E5%99%A8-decorator)
 > - 名称空间
 > - 并发
-> - IO
+> - Managed Context
 > - 异常处理
 
 ###  常用的一些包

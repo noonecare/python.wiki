@@ -4,7 +4,7 @@ Welcome to the python wiki!
 ### 开发中好的实践
 > - [测试](https://github.com/noonecare/python/wiki/%E5%8D%95%E5%85%83%E6%B5%8B%E8%AF%95)
 > - [IDE](https://github.com/noonecare/python/wiki/Pycharm-%E5%AE%9E%E8%B7%B5%E6%93%8D%E4%BD%9C)
-> - 文档
+> - [文档](https://github.com/noonecare/python/wiki/python-%E6%96%87%E6%A1%A3)
 
 
 ### 容易误解的语法，比较有特点的语法

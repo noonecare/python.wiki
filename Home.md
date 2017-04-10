@@ -10,7 +10,7 @@ Welcome to the python wiki!
 ### 容易误解的语法，比较有特点的语法
 > - [装饰器/decorator](https://github.com/noonecare/python/wiki/%E8%A3%85%E9%A5%B0%E5%99%A8-decorator)
 > - 名称空间
-> - 并发
+> - 并发 GIL
 > - Managed Context
 > - 异常处理
 > - Cython: C Extension for Python

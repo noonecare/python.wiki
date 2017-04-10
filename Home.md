@@ -13,6 +13,7 @@ Welcome to the python wiki!
 > - 并发
 > - Managed Context
 > - 异常处理
+> - Cython: C Extension for Python
 
 ###  常用的一些包
 

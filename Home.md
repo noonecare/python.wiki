@@ -17,7 +17,7 @@ Welcome to the python wiki!
 
 ###  常用的一些包
 
-python 简单，很大部分原因，就在于有现成的包可用(而且 python 的文档比 java/scala 要规范)。相比于语法，良好的编程规范，以及熟悉常用的包更重要。
+python 简单，很大部分原因，就在于有现成的包可用(而且 python 的文档比 java/scala 要规范)。良好的编程规范，以及熟悉常用的包 比熟悉 python 中不常用的语法要重要。
 
 > - webserver
 >> - [tornado](https://github.com/noonecare/python/blob/feature/webserver/webserver/tornado.md)

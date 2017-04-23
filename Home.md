@@ -10,8 +10,11 @@ Welcome to the python wiki!
 ### 容易误解的语法，比较有特点的语法
 > - [装饰器/decorator](https://github.com/noonecare/python/wiki/%E8%A3%85%E9%A5%B0%E5%99%A8-decorator)
 > - 名称空间
-> - GIL
->> - 
+> - GIL(Global Interpreter Lock)
+>> - python 中的线程必须和 python 解释器运行在同一个 CPU core 上（这就是 GIL），因为 GIL python 线程没法利用多核。
+>> - python 中进程不受 GIL 影响，可以利用多核。（java 中线程就是进程，在 python 和 操作系统中的概念一致，线程和进程不同，一个进程可以有多个线程， 线程没有独立的地址空间，进程有独立的地址空间。一个进程的变量，对于另外的进程不一定可见，这一点在多进程编程时要小心）
+>> - C Extension 也不受 GIL 影响，可以使用多核。
+
 > - Managed Context
 > - 异常处理
 > - 协程(coroutine)

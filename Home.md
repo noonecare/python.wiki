@@ -36,6 +36,12 @@ Welcome to the python wiki!
 >> - map, reduce, filter 等函数
 >>> - a = range(100); b = filter(lambda x: x > 50, a)
 
+> - 小技巧
+>> - 字符串前的 r, b, u 前缀：
+>>> - 每种语言都有元字符， / 就是常用的元字符。r 前缀，表示之后的字符串都是字面量，不是元字符的含义。
+>>> - u 表示是 unicode （非常明显的特点是 / 是跳脱符）。
+>>> - b 前缀，表示是字符串的 bytes, 而不是字符串。
+
 > - Cython: C Extension for Python
 
 

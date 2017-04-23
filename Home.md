@@ -17,7 +17,7 @@ Welcome to the python wiki!
 
 > - Managed Context（with 语句）
 >> - 进入 managed context 自动会执行 __enter__ 方法，从 managed context 中出来自动会执行 __exit__ 方法。
->> - 对于读写文件特别方法。 
+>> - 对于读写文件特别方法。 文件类的 __exit__ 方法一般会负责关闭文件描述符。
 
 > - 异常处理
 > - 协程(coroutine)

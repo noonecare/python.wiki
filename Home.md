@@ -79,8 +79,10 @@ python 简单，很大部分原因，就在于有现成的包可用(而且 pytho
 >>> - read_csv, read_json, read_excel, read_sql 使得 pandas 读入带 schema 的数据非常方便。
 >>> - to_csv, to_json, to_excel, to_sql 使得 pandas 把 DataFrame 写出非常方便。
 >> - DataFrame
->> - Series
->> - 单机版的 sql
+>>> - Series
+>>> - 单机版的 sql
+>>> - map, apply method
+
 
 > - 科学计算: numpy
 > - 事件驱动： twisted

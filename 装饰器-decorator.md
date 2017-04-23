@@ -7,3 +7,10 @@
 
 
 ### functools.wraps 函数保证函数的属性（包括 docstring , annotations 等）不变
+
+
+# MetaClass
+
+- 对象的创建：
+
+- 类的创建：

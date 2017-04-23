@@ -63,4 +63,12 @@ python 简单，很大部分原因，就在于有现成的包可用(而且 pytho
 >> - sqlite
 >> - mysql
 >> - hive/impala
+> - 文本
+>> - 正则表达式
+>> - nltk
+> - 时间
+> - 测试
+>> - unittest
+>> - nosetest
+>> - mock
 

@@ -15,7 +15,10 @@ Welcome to the python wiki!
 >> - python 中进程不受 GIL 影响，可以利用多核。（在java 中线程就是进程。在python 以及操作系统中线程和进程不同，一个进程可以有多个线程， 线程没有独立的地址空间，进程有独立的地址空间。一个进程的变量，对于另外的进程不一定可见，这一点在多进程编程时要小心）
 >> - C Extension 也不受 GIL 影响，可以使用多核。
 
-> - Managed Context
+> - Managed Context（with 语句）
+>> - 进入 managed context 自动会执行 __enter__ 方法，从 managed context 中出来自动会执行 __exit__ 方法。
+>> - 对于读写文件特别方法。 
+
 > - 异常处理
 > - 协程(coroutine)
 >> - coroutine 指的是不同的 subprogram 之间相互交叉的执行，subprogram 有多个 entry point。

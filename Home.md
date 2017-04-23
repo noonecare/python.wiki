@@ -15,7 +15,7 @@ Welcome to the python wiki!
 > - 异常处理
 > - 协程(coroutine)
 >> - coroutine 指的是不同的 subprogram 之间相互交叉的执行，subprogram 有多个 entry point。
->> - python 中经常用 yield 来写 coroutine。 比如简单的写一个程序，这个程序，有三个 coroutine（A, B, C）, A 随机给出石头剪刀布， B 也随机给出石头剪刀布， C 比较 A 和 B 谁赢了，并且记录 A 一共赢了几局。（模拟几个人打牌是最常举的 coroutine 的例子）。
+>> - python 中经常用 yield 来写 coroutine。 比如简单的写一个[程序](https://github.com/noonecare/python/blob/develop/grammar/coroutine_demo.py)，这个程序，有三个 coroutine（A, B, C）, A 随机给出石头剪刀布， B 也随机给出石头剪刀布， C 比较 A 和 B 谁赢了，并且记录 A 一共赢了几局。（模拟几个人打牌是最常举的 coroutine 的例子）。
 >> - yield 除了表示 coroutine ， 在事件驱动模型中也常常用来写并发，比如在 Tornado 写并发操作时就用到了 yield。 twisted 中也会用到。
 > - Cython: C Extension for Python
 

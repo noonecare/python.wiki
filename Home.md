@@ -42,7 +42,7 @@ Welcome to the python wiki!
 >>> - u 表示是 unicode （非常明显的特点是 / 是跳脱符）。
 >>> - b 前缀，表示是字符串的 bytes, 而不是字符串。
 
->> - __file__ 变量
+>> - \_\_file\_\_ 变量
 >>> - 表示当前文件的完整路径， 如果需要以当前源码所在的路径为基准，写相对路径，就会用到这个变量。
 >>> - 比如写测试用例，测试数据和测试代码的相对路径是不变的，这时候，用 __file__ 来加载测试数据就非常方便。
 
@@ -75,6 +75,13 @@ python 简单，很大部分原因，就在于有现成的包可用(而且 pytho
 >> - django
 
 > - 数据分析： pandas
+>> - 数据的写入写出
+>>> - read_csv, read_json, read_excel, read_sql 使得 pandas 读入带 schema 的数据非常方便。
+>>> - to_csv, to_json, to_excel, to_sql 使得 pandas 把 DataFrame 写出非常方便。
+>> - DataFrame
+>> - Series
+>> - 单机版的 sql
+
 > - 科学计算: numpy
 > - 事件驱动： twisted
 > - 读取配置文件： configparser

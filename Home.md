@@ -12,7 +12,7 @@ Welcome to the python wiki!
 > - 名称空间
 > - GIL(Global Interpreter Lock)
 >> - python 中的线程必须和 python 解释器运行在同一个 CPU core 上（这就是 GIL），因为 GIL python 线程没法利用多核。
->> - python 中进程不受 GIL 影响，可以利用多核。（java 中线程就是进程，在 python 和 操作系统中的概念一致，线程和进程不同，一个进程可以有多个线程， 线程没有独立的地址空间，进程有独立的地址空间。一个进程的变量，对于另外的进程不一定可见，这一点在多进程编程时要小心）
+>> - python 中进程不受 GIL 影响，可以利用多核。（在java 中线程就是进程。在python 以及操作系统中线程和进程不同，一个进程可以有多个线程， 线程没有独立的地址空间，进程有独立的地址空间。一个进程的变量，对于另外的进程不一定可见，这一点在多进程编程时要小心）
 >> - C Extension 也不受 GIL 影响，可以使用多核。
 
 > - Managed Context

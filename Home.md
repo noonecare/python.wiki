@@ -37,10 +37,15 @@ Welcome to the python wiki!
 >>> - a = range(100); b = filter(lambda x: x > 50, a)
 
 > - 小技巧
->> - 字符串前的 r, b, u 前缀：
+>> - [字符串前的 r, b, u 前缀](https://github.com/noonecare/python/blob/develop/grammar/string_prefix_demo.py)：
 >>> - 每种语言都有元字符， / 就是常用的元字符。r 前缀，表示之后的字符串都是字面量，不是元字符的含义。（晚出现的语言一般都有这样的前缀，比如 C# 中是 @）
 >>> - u 表示是 unicode （非常明显的特点是 / 是跳脱符）。
 >>> - b 前缀，表示是字符串的 bytes, 而不是字符串。
+
+>> - __file__ 变量
+>>> - 表示当前文件的完整路径， 如果需要以当前源码所在的路径为基准，写相对路径，就会用到这个变量。
+>>> - 比如写测试用例，测试数据和测试代码的相对路径是不变的，这时候，用 __file__ 来加载测试数据就非常方便。
+
 
 > - Cython: C Extension for Python
 

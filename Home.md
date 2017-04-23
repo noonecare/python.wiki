@@ -10,7 +10,8 @@ Welcome to the python wiki!
 ### 容易误解的语法，比较有特点的语法
 > - [装饰器/decorator](https://github.com/noonecare/python/wiki/%E8%A3%85%E9%A5%B0%E5%99%A8-decorator)
 > - 名称空间
->> - import A, 如果 A 是一个 package, 那么这一步会执行 __init__.py 文件，把 __init__.py 文件中引入的变量，引入到当前的文件。
+>> - import A, 如果 A 是一个 package, 那么这一步会执行 \_\_init\_\_.py 文件，把 \_\_init\_\_.py 文件中引入的变量，引入到当前的文件。
+>> - 包内应用，使用 from . import 的形式， from . 会从当前路径中找 module 引入。
 
 > - GIL(Global Interpreter Lock)
 >> - python 中的线程必须和 python 解释器运行在同一个 CPU core 上（这就是 GIL），因为 GIL python 线程没法利用多核。

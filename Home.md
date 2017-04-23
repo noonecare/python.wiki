@@ -16,7 +16,7 @@ Welcome to the python wiki!
 >> - C Extension 也不受 GIL 影响，可以使用多核。
 
 > - Managed Context（with 语句）
->> - 进入 managed context 自动会执行 __enter__ 方法，从 managed context 中出来自动会执行 __exit__ 方法。
+>> - [进入 managed context 自动会执行 __enter__ 方法，从 managed context 中出来自动会执行 __exit__ 方法](https://github.com/noonecare/python/blob/develop/grammar/managed_context_demo.py)。
 >> - 对于读写文件特别方法。 文件类的 __exit__ 方法一般会负责关闭文件描述符。
 
 > - 异常处理

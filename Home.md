@@ -46,6 +46,22 @@ Welcome to the python wiki!
 >>> - 表示当前文件的完整路径， 如果需要以当前源码所在的路径为基准，写相对路径，就会用到这个变量。
 >>> - 比如写测试用例，测试数据和测试代码的相对路径是不变的，这时候，用 __file__ 来加载测试数据就非常方便。
 
+>> - slice list
+>>> - a[-1] 表示 a list 的最后一个元素
+>>> - a[m:n] 表示 a 中 m 到 n 个元素组成的 list
+>>> - a[1] 表示 a 中第 2 个元素
+>>> - zip(a, b),  a list 和 b list 配对组成的 list
+
+>> - dict
+>>> - update
+>>> - 有 2-tuple 组成的 list 可以直接生成 dict, dict(zip(a, b)) 如果 a, b 是 list 的话。
+>>> - del
+
+>> - enumerate 函数
+>>> - for 循环，要索引，可以使用 enumerate 函数。
+
+
+
 
 > - Cython: C Extension for Python
 

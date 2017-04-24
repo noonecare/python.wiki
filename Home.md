@@ -60,6 +60,11 @@ Welcome to the python wiki!
 >> - enumerate 函数
 >>> - for 循环，要索引，可以使用 enumerate 函数。
 
+>> - tuple 赋值
+a, b = 1, 2
+
+>> - *args, **kwargs
+
 
 
 

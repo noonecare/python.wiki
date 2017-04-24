@@ -21,6 +21,8 @@ Welcome to the python wiki!
 >>>> - foo 的取值可能是 descriptor, 可能不是 descriptor。 是 descriptor 的话， 可能是 data-descriptor, 可能是 nondata-descriptor。如果 foo attribute 有多个取值，那么优先取 data-descriptor 的值，然后是不是 data-descriptor 的值，最后是 nondata-descriptor 的值。 
 >>>> - 如果上一步没有找到，找 type(A) 中是否有 "foo", 如果有调用 type(A).foo。
 >>>> - 如果上一步没有找到，依据 mro 找 是否有 "foo", 如果有就调用。
+>>>> - raise AttributeError。
+
 >> - Descriptor
 >>> - object a 中有 __get__, __set__ method, a 就是 data descriptor。
 >>> - object a 中有 __get__ method, 没有 __set__ method， a 就是 non-data descriptor。

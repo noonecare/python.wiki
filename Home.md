@@ -112,7 +112,7 @@ python 简单，很大部分原因，就在于有现成的包可用(而且 pytho
 >> - mysql
 >> - hive/impala
 > - 文本
->> - 正则表达式
+>> - [正则表达式](https://github.com/noonecare/python/wiki/%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F)
 >> - nltk
 > - 时间
 > - 测试

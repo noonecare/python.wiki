@@ -63,7 +63,7 @@ Welcome to the python wiki!
 >> - tuple 赋值
 a, b = 1, 2
 
->> - *args, **kwargs
+>> - [args, kwargs](https://github.com/noonecare/python/blob/develop/grammar/args-kwargs-demo.py)
 
 
 

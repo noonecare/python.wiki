@@ -12,6 +12,21 @@ Welcome to the python wiki!
 > - 名称空间
 >> - import A, 如果 A 是一个 package, 那么这一步会执行 \_\_init\_\_.py 文件，把 \_\_init\_\_.py 文件中引入的变量，引入到当前的文件。
 >> - 包内引用 module，使用 from . import 的形式， from . 会从当前路径中找 module 引入。
+> - Descriptor
+>> - 新式类，旧式类： Python 3 中一切变量都继承之 object, 都是新式类。 python2 中有的类型不继承之 object, 这样的类称为旧式类。
+>> - Attribute Access:
+>>> - 我们访问一个 object(比如 A) 的 attribute(比如 foo)， A.foo python 会自动调用 A.__getattribute__("foo"), 如果 A.__getattribute__("foo") 没有找到 foo attribute, 会调用 A.__getattr__("foo")（__getattr__ 默认的行为是会产生异常，找不到 attribute; 重写 __getattr__ 可以改变这种行为）。
+>>> - __getattribute__: 可以重写 __getattribute__ 改变 __getattribute__ 的行为（不过 __getattribute__ 很少被重写，重写请慎重）。__getattribute__ 的默认行为为：
+>>>> - 找当前 A 中是否有 属性 "foo"。
+>>>> - foo 的取值可能是 descriptor, 可能不是 descriptor。 是 descriptor 的话， 可能是 data-descriptor, 可能是 nondata-descriptor。如果 foo attribute 有多个取值，那么优先取 data-descriptor 的值，然后是不是 data-descriptor 的值，最后是 nondata-descriptor 的值。 
+>>>> - 如果上一步没有找到，找 type(A) 中是否有 "foo", 如果有调用 type(A).foo。
+>>>> - 如果上一步没有找到，依据 mro 找 是否有 "foo", 如果有就调用。
+>> - Descriptor
+>>> - object a 中有 __get__, __set__ method, a 就是 data descriptor。
+>>> - object a 中有 __get__ method, 没有 __set__ method， a 就是 non-data descriptor。
+>>> - descriptor(比如称为 d) 经常作为另一个 object(比如记为 o) 的 attribute 的 value(这就是常常说的 d descriptor attached to object o)。 调用 descriptor 时， 比如 o.d 时，实际执行的是 d.__get__(o)。
+>>> - @property, @staticmethod, @classmethod 这三种 decorator 都是用 descriptor 和 decorator 的技术实现的。这反映了 descriptor 的一个很大的特殊是， attribute 可以是个延迟执行的函数调用。descriptor 也常常被称为 custom property。
+
 
 > - GIL(Global Interpreter Lock)
 >> - python 中的线程必须和 python 解释器运行在同一个 CPU core 上（这就是 GIL），因为 GIL python 线程没法利用多核。

@@ -14,3 +14,8 @@
 - 对象的创建：
 
 - 类的创建：
+
+
+# 常用装饰器
+- @classmethod
+- @staticmethod

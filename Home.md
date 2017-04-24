@@ -84,6 +84,8 @@ python 简单，很大部分原因，就在于有现成的包可用(而且 pytho
 >> - [tornado](https://github.com/noonecare/python/blob/feature/webserver/webserver/tornado.md)
 >> - django
 
+> - 文件系统/目录
+
 > - 数据分析： pandas
 >> - 数据的写入写出
 >>> - read_csv, read_json, read_excel, read_sql 使得 pandas 读入带 schema 的数据非常方便。

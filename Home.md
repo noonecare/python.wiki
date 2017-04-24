@@ -15,8 +15,8 @@ Welcome to the python wiki!
 > - Descriptor
 >> - 新式类，旧式类： Python 3 中一切变量都继承之 object, 都是新式类。 python2 中有的类型不继承之 object, 这样的类称为旧式类。
 >> - Attribute Access:
->>> - 我们访问一个 object(比如 A) 的 attribute(比如 foo)， A.foo python 会自动调用 A.__getattribute__("foo"), 如果 A.__getattribute__("foo") 没有找到 foo attribute, 会调用 A.__getattr__("foo")（__getattr__ 默认的行为是会产生异常，找不到 attribute; 重写 __getattr__ 可以改变这种行为）。
->>> - __getattribute__: 可以重写 __getattribute__ 改变 __getattribute__ 的行为（不过 __getattribute__ 很少被重写，重写请慎重）。__getattribute__ 的默认行为为：
+>>> - 我们访问一个 object(比如 A) 的 attribute(比如 foo)， A.foo python 会自动调用 A.\_\_getattribute\_\_("foo"), 如果 A.\_\_getattribute\_\_("foo") 没有找到 foo attribute, 会调用 A.\_\_getattr\_\_("foo")（\_\_getattr\_\_ 默认的行为是会产生异常，找不到 attribute; 重写 \_\_getattr\_\_ 可以改变这种行为）。
+>>> - \_\_getattribute\_\_: 可以重写 \_\_getattribute\_\_ 改变 \_\_getattribute\_\_ 的行为（不过 __getattribute__ 很少被重写，重写请慎重）。\_\_getattribute\_\_ 的默认行为为：
 >>>> - 找当前 A 中是否有 属性 "foo"。
 >>>> - foo 的取值可能是 descriptor, 可能不是 descriptor。 是 descriptor 的话， 可能是 data-descriptor, 可能是 nondata-descriptor。如果 foo attribute 有多个取值，那么优先取 data-descriptor 的值，然后是不是 data-descriptor 的值，最后是 nondata-descriptor 的值。 
 >>>> - 如果上一步没有找到，找 type(A) 中是否有 "foo", 如果有调用 type(A).foo。
@@ -24,9 +24,9 @@ Welcome to the python wiki!
 >>>> - raise AttributeError。
 
 >> - Descriptor
->>> - object a 中有 __get__, __set__ method, a 就是 data descriptor。
->>> - object a 中有 __get__ method, 没有 __set__ method， a 就是 non-data descriptor。
->>> - descriptor(比如称为 d) 经常作为另一个 object(比如记为 o) 的 attribute 的 value(这就是常常说的 d descriptor attached to object o)。 调用 descriptor 时， 比如 o.d 时，实际执行的是 d.__get__(o)。
+>>> - object a 中有 \_\_get\_\_, \_\_set\_\_ method, a 就是 data descriptor。
+>>> - object a 中有 \_\_get\_\_ method, 没有 \_\_set\_\_ method， a 就是 non-data descriptor。
+>>> - descriptor(比如称为 d) 经常作为另一个 object(比如记为 o) 的 attribute 的 value(这就是常常说的 d descriptor attached to object o)。 调用 descriptor 时， 比如 o.d 时，实际执行的是 d.\_\_get\_\_(o)。
 >>> - @property, @staticmethod, @classmethod 这三种 decorator 都是用 descriptor 和 decorator 的技术实现的。这反映了 descriptor 的一个很大的特殊是， attribute 可以是个延迟执行的函数调用。descriptor 也常常被称为 custom property。
 
 

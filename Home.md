@@ -69,7 +69,7 @@ a, b = 1, 2
 >>> - \_ 开头的变量以及方法，不应当直接访问。
 >>> - \_\_ 开头的变量以及方法（ private ）， 从外部访问时，比较麻烦，不要访问这样的变量。
 
->> - \_\_slot\_\_  减小内存占用
+>> - \_\_slot\_\_  [减小内存占用](https://github.com/noonecare/python/blob/develop/grammar/solt_save_mem_demo.py)
 
 
 

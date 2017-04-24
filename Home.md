@@ -65,6 +65,9 @@ a, b = 1, 2
 
 >> - [args, kwargs](https://github.com/noonecare/python/blob/develop/grammar/args-kwargs-demo.py)
 
+>> - 访问权限
+>>> - \_ 开头的变量以及方法，不应当直接访问。
+>>> - \_\_ 开头的变量以及方法（ private ）， 从外部访问时，比较麻烦，不要访问这样的变量。
 
 
 

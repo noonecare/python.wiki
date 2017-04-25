@@ -29,6 +29,7 @@ Welcome to the python wiki!
 >>>> - raise AttributeError。
 
 >> - Descriptor
+>>> - [descriptor 只能作为 class attribute 的值，不能作为 instance attribute 的值](http://stackoverflow.com/questions/12599972/descriptors-as-instance-attributes-in-python)。
 >>> - object a 中有 \_\_get\_\_, \_\_set\_\_ method, a 就是 data descriptor。
 >>> - object a 中有 \_\_get\_\_ method, 没有 \_\_set\_\_ method， a 就是 non-data descriptor。
 >>> - descriptor(比如称为 d) 经常作为另一个 object(比如记为 o) 的 attribute 的 value(这就是常常说的 d descriptor attached to object o)。 调用 descriptor 时， 比如 o.d 时，实际执行的是 d.\_\_get\_\_(o)。

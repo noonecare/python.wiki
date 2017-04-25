@@ -17,7 +17,7 @@ Welcome to the python wiki!
 >> - \_\_dict\_\_
 >> - dir()
 
-> - Descriptor(Key Word: Access Interception)
+> - [Descriptor(Key Word: Access Interception)](https://github.com/noonecare/python/tree/develop/grammar/descriptor-demo)
 >> - 新式类，旧式类： Python 3 中一切变量都继承之 object, 都是新式类。 python2 中有的类型不继承之 object, 这样的类称为旧式类。
 >> - Attribute Access:
 >>> - 我们访问一个 object(比如 A) 的 attribute(比如 foo)， A.foo python 会自动调用 A.\_\_getattribute\_\_("foo"), 如果 A.\_\_getattribute\_\_("foo") 没有找到 foo attribute, 会调用 A.\_\_getattr\_\_("foo")（\_\_getattr\_\_ 默认的行为是会产生异常，找不到 attribute; 重写 \_\_getattr\_\_ 可以改变这种行为）。

@@ -12,7 +12,12 @@ Welcome to the python wiki!
 > - 名称空间
 >> - import A, 如果 A 是一个 package, 那么这一步会执行 \_\_init\_\_.py 文件，把 \_\_init\_\_.py 文件中引入的变量，引入到当前的文件。
 >> - 包内引用 module，使用 from . import 的形式， from . 会从当前路径中找 module 引入。
-> - Descriptor
+
+> - reflect
+>> - \_\_dict\_\_
+>> - dir()
+
+> - Descriptor(Key Word: Access Interception)
 >> - 新式类，旧式类： Python 3 中一切变量都继承之 object, 都是新式类。 python2 中有的类型不继承之 object, 这样的类称为旧式类。
 >> - Attribute Access:
 >>> - 我们访问一个 object(比如 A) 的 attribute(比如 foo)， A.foo python 会自动调用 A.\_\_getattribute\_\_("foo"), 如果 A.\_\_getattribute\_\_("foo") 没有找到 foo attribute, 会调用 A.\_\_getattr\_\_("foo")（\_\_getattr\_\_ 默认的行为是会产生异常，找不到 attribute; 重写 \_\_getattr\_\_ 可以改变这种行为）。

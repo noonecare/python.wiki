@@ -120,7 +120,7 @@ python 简单，很大部分原因，就在于有现成的包可用(而且 pytho
 
 
 > - 科学计算: numpy
-> - 事件驱动： twisted
+> - 事件驱动： [twisted](https://github.com/noonecare/python/wiki/twisted-programming)
 > - 读取配置文件： configparser
 > - 读取命令行： argparser
 > - 记日志: logging

@@ -122,7 +122,7 @@ python 简单，很大部分原因，就在于有现成的包可用(而且 pytho
 > - 科学计算: numpy
 > - 事件驱动： [twisted](https://github.com/noonecare/python/wiki/twisted-programming)
 > - 读取配置文件： configparser
-> - 读取命令行： argparser
+> - 读取命令行： [argparser](https://docs.python.org/3/library/argparse.html)， 重要的概念有： 位置参数，可选参数，参数类型。
 > - 记日志: logging
 > - 爬虫：
 >> - urllib

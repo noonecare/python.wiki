@@ -109,7 +109,7 @@ python 简单，很大部分原因，就在于有现成的包可用(而且 pytho
 
 > - 文件系统/目录
 
-> - 数据分析： pandas
+> - 数据分析： [pandas](https://github.com/noonecare/python/tree/develop/pandas-demo)
 >> - 数据的写入写出
 >>> - read_csv, read_json, read_excel, read_sql 使得 pandas 读入带 schema 的数据非常方便。
 >>> - to_csv, to_json, to_excel, to_sql 使得 pandas 把 DataFrame 写出非常方便。

@@ -143,3 +143,4 @@ python 简单，很大部分原因，就在于有现成的包可用(而且 pytho
 >> - nosetest
 >> - mock
 
+- Garbage Collection

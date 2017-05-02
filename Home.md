@@ -138,9 +138,6 @@ python 简单，很大部分原因，就在于有现成的包可用(而且 pytho
 >> - [正则表达式](https://github.com/noonecare/python/wiki/%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F)
 >> - nltk
 > - 时间
-> - 测试
->> - unittest
->> - nosetest
->> - mock
+> - [测试](https://github.com/noonecare/python/wiki/%E5%8D%95%E5%85%83%E6%B5%8B%E8%AF%95)
 
 - Garbage Collection

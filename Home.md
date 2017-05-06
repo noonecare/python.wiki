@@ -1,13 +1,13 @@
-Welcome to the python wiki!
+
 
 介绍 python 中重要的概念。 主要包括：
-### 开发中好的实践
-> - [测试](https://github.com/noonecare/python/wiki/%E5%8D%95%E5%85%83%E6%B5%8B%E8%AF%95)
-> - [IDE](https://github.com/noonecare/python/wiki/Pycharm-%E5%AE%9E%E8%B7%B5%E6%93%8D%E4%BD%9C)
-> - [文档](https://github.com/noonecare/python/wiki/python-%E6%96%87%E6%A1%A3)
+## 1. 开发中好的实践
+- [测试](https://github.com/noonecare/python/wiki/%E5%8D%95%E5%85%83%E6%B5%8B%E8%AF%95)
+- [IDE](https://github.com/noonecare/python/wiki/Pycharm-%E5%AE%9E%E8%B7%B5%E6%93%8D%E4%BD%9C)
+- [文档](https://github.com/noonecare/python/wiki/python-%E6%96%87%E6%A1%A3)
 
 
-### 容易误解的语法，比较有特点的语法
+## 2. 容易误解的语法，比较有特点的语法
 > - [装饰器/decorator](https://github.com/noonecare/python/wiki/%E8%A3%85%E9%A5%B0%E5%99%A8-decorator)
 > - 名称空间
 >> - import A, 如果 A 是一个 package, 那么这一步会执行 \_\_init\_\_.py 文件，把 \_\_init\_\_.py 文件中引入的变量，引入到当前的文件。

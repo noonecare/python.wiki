@@ -45,7 +45,7 @@ Welcome to the python wiki!
 >> - [进入 managed context 自动会执行 \_\_enter\_\_ 方法，从 managed context 中出来自动会执行 \_\_exit\_\_ 方法](https://github.com/noonecare/python/blob/develop/grammar/managed_context_demo.py)。
 >> - 对于读写文件特别方法。 文件类的 \_\_exit\_\_ 方法一般会负责关闭文件描述符。
 
-> - 异常处理
+> - 异常处理: finally 后面的语句，无论放生什么情况都一定会执行。
 > - 协程(coroutine)
 >> - coroutine 指的是不同的 subprogram 之间相互交叉的执行，subprogram 有多个 entry point。
 >> - python 中经常用 yield 来写 coroutine。 比如简单的写一个[程序](https://github.com/noonecare/python/blob/develop/grammar/coroutine_demo.py)，这个程序，有三个 coroutine（A, B, C）, A 随机给出石头剪刀布， B 也随机给出石头剪刀布， C 比较 A 和 B 谁赢了，并且记录 A 一共赢了几局。（模拟几个人打牌是最常举的 coroutine 的例子）。

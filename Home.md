@@ -2,22 +2,22 @@
 
 介绍 python 中重要的概念。 主要包括：
 ## 1. 开发中好的实践
-- [测试](https://github.com/noonecare/python/wiki/%E5%8D%95%E5%85%83%E6%B5%8B%E8%AF%95)
-- [IDE](https://github.com/noonecare/python/wiki/Pycharm-%E5%AE%9E%E8%B7%B5%E6%93%8D%E4%BD%9C)
-- [文档](https://github.com/noonecare/python/wiki/python-%E6%96%87%E6%A1%A3)
+### 1.1 [测试](https://github.com/noonecare/python/wiki/%E5%8D%95%E5%85%83%E6%B5%8B%E8%AF%95)
+### 1.2 [IDE](https://github.com/noonecare/python/wiki/Pycharm-%E5%AE%9E%E8%B7%B5%E6%93%8D%E4%BD%9C)
+### 1.3 [文档](https://github.com/noonecare/python/wiki/python-%E6%96%87%E6%A1%A3)
 
 
 ## 2. 容易误解的语法，比较有特点的语法
-> - [装饰器/decorator](https://github.com/noonecare/python/wiki/%E8%A3%85%E9%A5%B0%E5%99%A8-decorator)
-> - 名称空间
+### 2.1 [装饰器/decorator](https://github.com/noonecare/python/wiki/%E8%A3%85%E9%A5%B0%E5%99%A8-decorator)
+### 2.2 名称空间
 >> - import A, 如果 A 是一个 package, 那么这一步会执行 \_\_init\_\_.py 文件，把 \_\_init\_\_.py 文件中引入的变量，引入到当前的文件。
 >> - 包内引用 module，使用 from . import 的形式， from . 会从当前路径中找 module 引入。
 
-> - reflect
+### 2.3 reflect
 >> - \_\_dict\_\_
 >> - dir()
 
-> - [Descriptor(Key Word: Access Interception)](https://github.com/noonecare/python/tree/develop/grammar/descriptor-demo)
+### 2.3 [Descriptor(Key Word: Access Interception)](https://github.com/noonecare/python/tree/develop/grammar/descriptor-demo)
 >> - 新式类，旧式类： Python 3 中一切变量都继承之 object, 都是新式类。 python2 中有的类型不继承之 object, 这样的类称为旧式类。
 >> - Attribute Access:
 >>> - 我们访问一个 object(比如 A) 的 attribute(比如 foo)， A.foo python 会自动调用 A.\_\_getattribute\_\_("foo"), 如果 A.\_\_getattribute\_\_("foo") 没有找到 foo attribute, 会调用 A.\_\_getattr\_\_("foo")（\_\_getattr\_\_ 默认的行为是会产生异常，找不到 attribute; 重写 \_\_getattr\_\_ 可以改变这种行为）。
@@ -28,7 +28,7 @@
 >>>> - 如果上一步没有找到，依据 mro 找 是否有 "foo", 如果有就调用。
 >>>> - raise AttributeError。
 
->> - Descriptor
+### 2.4 Descriptor
 >>> - [descriptor 只能作为 class attribute 的值，不能作为 instance attribute 的值](http://stackoverflow.com/questions/12599972/descriptors-as-instance-attributes-in-python)。
 >>> - object a 中有 \_\_get\_\_, \_\_set\_\_ method, a 就是 data descriptor。
 >>> - object a 中有 \_\_get\_\_ method, 没有 \_\_set\_\_ method， a 就是 non-data descriptor。
@@ -36,22 +36,22 @@
 >>> - @property, @staticmethod, @classmethod 这三种 decorator 都是用 descriptor 和 decorator 的技术实现的。这反映了 descriptor 的一个很大的特殊是， attribute 可以是个延迟执行的函数调用。descriptor 也常常被称为 custom property。
 
 
-> - GIL(Global Interpreter Lock)
+### 2.5 GIL(Global Interpreter Lock)
 >> - python 中的线程必须和 python 解释器运行在同一个 CPU core 上（这就是 GIL），因为 GIL python 线程没法利用多核。
 >> - python 中进程不受 GIL 影响，可以利用多核。（在java 中线程就是进程。在python 以及操作系统中线程和进程不同，一个进程可以有多个线程， 线程没有独立的地址空间，进程有独立的地址空间。一个进程的变量，对于另外的进程不一定可见，这一点在多进程编程时要小心）
 >> - C Extension 也不受 GIL 影响，可以使用多核。
 
-> - Managed Context（with 语句）
+### 2.6 Managed Context（with 语句）
 >> - [进入 managed context 自动会执行 \_\_enter\_\_ 方法，从 managed context 中出来自动会执行 \_\_exit\_\_ 方法](https://github.com/noonecare/python/blob/develop/grammar/managed_context_demo.py)。
 >> - 对于读写文件特别方法。 文件类的 \_\_exit\_\_ 方法一般会负责关闭文件描述符。
 
-> - 异常处理: finally 后面的语句，无论放生什么情况都一定会执行。
-> - 协程(coroutine)
+### 2.7 异常处理: finally 后面的语句，无论放生什么情况都一定会执行。
+### 2.8 协程(coroutine)
 >> - coroutine 指的是不同的 subprogram 之间相互交叉的执行，subprogram 有多个 entry point。
 >> - python 中经常用 yield 来写 coroutine。 比如简单的写一个[程序](https://github.com/noonecare/python/blob/develop/grammar/coroutine_demo.py)，这个程序，有三个 coroutine（A, B, C）, A 随机给出石头剪刀布， B 也随机给出石头剪刀布， C 比较 A 和 B 谁赢了，并且记录 A 一共赢了几局。（模拟几个人打牌是最常举的 coroutine 的例子）。
 >> - yield 除了表示 coroutine ， 在事件驱动模型中也常常用来写并发，比如在 Tornado 写并发操作时就用到了 yield。 twisted 中也会用到。
 
-> - 函数语言特性（使得一些运算变得简洁）
+### 2.9 函数语言特性（使得一些运算变得简洁）
 >> - 列表表达式
 >>> - a = range(100); b = [a ** a for i in a]
 >> - lambda 表达式
@@ -59,13 +59,13 @@
 >> - map, reduce, filter 等函数
 >>> - a = range(100); b = filter(lambda x: x > 50, a)
 
-> - 小技巧
->> - [字符串前的 r, b, u 前缀](https://github.com/noonecare/python/blob/develop/grammar/string_prefix_demo.py)：
+### 2.10 小技巧
+>>> - [字符串前的 r, b, u 前缀](https://github.com/noonecare/python/blob/develop/grammar/string_prefix_demo.py)：
 >>> - 每种语言都有元字符， / 就是常用的元字符。r 前缀，表示之后的字符串都是字面量，不是元字符的含义。（晚出现的语言一般都有这样的前缀，比如 C# 中是 @）
 >>> - u 表示是 unicode （非常明显的特点是 / 是跳脱符）。
 >>> - b 前缀，表示是字符串的 bytes, 而不是字符串。
 
->> - \_\_file\_\_ 变量
+### 2.11 \_\_file\_\_ 变量
 >>> - 表示当前文件的完整路径， 如果需要以当前源码所在的路径为基准，写相对路径，就会用到这个变量。
 >>> - 比如写测试用例，测试数据和测试代码的相对路径是不变的，这时候，用 __file__ 来加载测试数据就非常方便。
 

@@ -17,3 +17,10 @@ django 和 tornado 一样是 python 建立 http server 的  framework。下面�
 这些都是 tornado 不具有的，需要花很多代码去实现的。但是在 django 中只要配置一下即可。[相关例子]()
 
 ### 2. 对于数据进行了抽象，使得重用代码，只需要在 settings.py 文件中配置文件即可。
+
+- 对于读写记录数据的抽象： Models
+
+- 对于应用的抽象： apps
+
+- 对于处理逻辑的抽象： views
+

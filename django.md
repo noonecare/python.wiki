@@ -50,4 +50,4 @@ django-admin startapp app_name
 > - django-filter
 > - rest_framework
 > - session
-> -  
+> - django-compressor

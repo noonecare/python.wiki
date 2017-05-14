@@ -14,6 +14,8 @@ django 沿用 MVC 设计模式，但是和 MVC 略有不同，django 的设计�
 > - url 路径与view 的 router 关系，写在 settings.py 中。app 中有 settings.py, 主 application 中有 settings.py 。application 的 settings.py 如何重用 app 中的 settings.py 配置， 一种方式是用 include 函数，一种方式是让 app 函数自己 register。 
 
 - T， Templates 展现在前端的页面
+> - 其实 templates 本身就可以实现简单的处理逻辑（for 循环， if 等）
+> - 联合功能强大的前端工具（比如 angular 和 backbone） 实现逻辑。特别的， 前端工具是在 client 执行了，可以分担服务器的压力。
 
 django 比tornado 方便重用代码
 - django 应用是由多个 app 组成的，app 是可复用的 django 应用。正是通过发布 app 使得 django 应用可以复用，进而使得 django 相对于 tornado 提供了大量的现成的引用。要写一个 app 也非常简单，通过执行
@@ -23,11 +25,15 @@ django-admin startapp app_name
 来新建 app。
 
 
-- Django 中有功能丰富的 app
-> - django-filter
-> - rest_framework
-> - session
-> - django-compressor
-> - [admin](http://www.runoob.com/django/django-admin-manage-tool.html)
+## Django 中有功能丰富的 app
+- rest_framework
+> - 实现 rest api 接口, 我对于 rest api 的理解是，发出 requst 得到的 response 是 json; 在request 中有个 [op 参数](类似 WebHDFS 的 API)。
+> - Serialiazer Class, 应该是实现 response data 序列化为 json 的功能。
+> - ViewSet & Router， ViewSet 中就是指明数据的字段，以及序列化用的类，即可。Router 主要是为了简写 URL CONF。
+
+- django-filter
+- session
+- django-compressor
+- [admin](http://www.runoob.com/django/django-admin-manage-tool.html)
 
 - Django 自带了 test 工具

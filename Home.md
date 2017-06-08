@@ -33,7 +33,7 @@
 >>> - object a 中有 \_\_get\_\_, \_\_set\_\_ method, a 就是 data descriptor。
 >>> - object a 中有 \_\_get\_\_ method, 没有 \_\_set\_\_ method， a 就是 non-data descriptor。
 >>> - descriptor(比如称为 d) 经常作为另一个 object(比如记为 o) 的 attribute 的 value(这就是常常说的 d descriptor attached to object o)。 调用 descriptor 时， 比如 o.d 时，实际执行的是 d.\_\_get\_\_(o)。
->>> - @property, @staticmethod, @classmethod 这三种 decorator 都是用 descriptor 和 decorator 的技术实现的。这反映了 descriptor 的一个很大的特殊是， attribute 可以是个延迟执行的函数调用。descriptor 也常常被称为 custom property。
+>>> - @property, @staticmethod, @classmethod 这三种 decorator 都是用 descriptor 和 decorator 的技术实现的。descriptor 也常常被称为 custom property。
 
 
 ### 2.5 GIL(Global Interpreter Lock)

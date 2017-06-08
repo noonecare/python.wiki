@@ -29,7 +29,7 @@ django-admin startapp app_name
 - rest_framework
 > - 实现 rest api 接口, 我对于 rest api 的理解是，发出 requst 得到的 response 是 json; 在request 中有个 [op 参数](类似 WebHDFS 的 API)。
 > - Serialiazer Class, 应该是实现 response data 序列化为 json 的功能。
-> - ViewSet & Router， ViewSet 中就是指明数据的字段，以及序列化用的类，即可。Router 主要是为了简写 URL CONF。
+> - ViewSet & Router， ViewSet 就是指明数据的字段，以及序列化用的类，即可。Router 主要是为了简写 URL CONF。
 
 - django-filter
 - session

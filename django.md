@@ -18,7 +18,7 @@ django 沿用 MVC 设计模式，但是和 MVC 略有不同，django 的设计�
 > - 联合功能强大的前端工具（比如 angular 和 backbone） 实现逻辑。特别的， 前端工具是在 client 执行了，可以分担服务器的压力。
 
 django 比tornado 方便重用代码
-- django 应用是由多个 app 组成的，app 是可复用的 django 应用。正是通过发布 app 使得 django 应用可以复用，进而使得 django 相对于 tornado 提供了大量的现成的引用。要写一个 app 也非常简单，通过执行
+- django 应用是由多个 app 组成的，app 是可复用的 django 应用。正是通过发布 app 使得 django 应用可以复用，进而使得 django 相对于 tornado 提供了大量的现成的应用。要写一个 app 也非常简单，通过执行
 ```shell
 django-admin startapp app_name
 ```

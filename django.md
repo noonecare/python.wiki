@@ -11,7 +11,7 @@ django 沿用 MVC 设计模式，但是和 MVC 略有不同，django 的设计�
 
 > - view, viewset。和 MVC 中的 V 表达的含义略有不同。django 的 view 似乎属于 MVC 中的 C（controller）, 连接 数据 和 前端展现。
 > - 除此之外， middleware 也属于 Controller。 请求发送给 django 服务器是先通过 middleware 的处理，再交给 view 去处理的。如果 middleware 在处理时，return httpresponse, 那么就不再需要 view 来处理，而是直接反馈给 client。常见的 middleware 一般跟安全有关，比如实现反爬虫的功能，统计一段时间，一个ip 最多能访问多少次。
-> - url 路径与view 的 router 关系，写在 settings.py 中。app 中有 settings.py, 主 application 中有 settings.py 。application 的 settings.py 如何重用 app 中的 settings.py 配置， 一种方式是用 include 函数，一种方式是让 app 函数自己 register。 
+> - url 路径与view 的 router 关系，写在 settings.py 中。app 中有 settings.py, 主 application 中有 settings.py 。application 的 settings.py 如何重用 app 中的 settings.py 配置， 一种方式是用 include 函数，一种方式是让 app 自己去 register。 
 
 - T， Templates 展现在前端的页面
 > - 其实 templates 本身就可以实现简单的处理逻辑（for 循环， if 等）

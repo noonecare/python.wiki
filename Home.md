@@ -36,12 +36,12 @@
      - \_\_getattribute\_\_ 的详细机制如下：
          - 如果 a 属于 type 类型
              - 查找 a 中是否有名为 "foo" 的 data descriptor, 如果有返回这个 data descriptor 的值，如果没有继续搜索。
-             - 查看 a __dict__ 中是否有 "foo" 属性，如果有返回这个属性的值；如果没有继续搜索。
+             - 查看 a \_\_dict\_\_ 中是否有 "foo" 属性，如果有返回这个属性的值；如果没有继续搜索。
              - 查看 a 中是否有名为 "foo" 的 non data descriptor, 如果有返回这个 non data descriptor 的值，如果没有继续搜索。
              - 沿着 a 的 mrb 属性解析路径，找 a 的 parent class, 对于 parent class 采用和查找 a 的属性一致的方式，查找 a 的 parent class 的属性。
              - 如果找遍 mrb 还找不到属性，就 raise AttributeError。
          - 如果 a 不属于 type 类型。
-             - 查找 a 的 __dict__ 中是否有名为 “foo” 的属性，如果有，返回这个属性的值，如果没有，继续搜索。
+             - 查找 a 的 \_\_dict\_\_ 中是否有名为 “foo” 的属性，如果有，返回这个属性的值，如果没有，继续搜索。
              - 查找 type(a) 的 foo 属性， type(a) 属于 type 类型，按照刚才提到的搜索 type 的属性值的方式搜索 type(a) 的属性值。
 
 ### 2.4 Descriptor

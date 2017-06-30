@@ -59,14 +59,14 @@
  - C Extension 也不受 GIL 影响，可以使用多核。
 
 ### 2.6 Managed Context（with 语句）
- - [进入 managed context 自动会执行 \_\_enter\_\_ 方法，从 managed context 中出来自动会执行 \_\_exit\_\_ 方法](https://github.com/noonecare/python/blob/develop/grammar/managed_context_demo.py)。
+ - [进入 managed context 时自动会执行 \_\_enter\_\_ 方法，从 managed context 中出来时自动会执行 \_\_exit\_\_ 方法](https://github.com/noonecare/python/blob/develop/grammar/managed_context_demo.py)。
  - 对于读写文件特别方法。 文件类的 \_\_exit\_\_ 方法一般会负责关闭文件描述符。
 
 ### 2.7 异常处理: finally 后面的语句，无论放生什么情况都一定会执行。
 ### 2.8 协程(coroutine)
-  - coroutine 指的是不同的 subprogram 之间相互交叉的执行，subprogram 有多个 entry point。
+  - coroutine 指的是不同的 subprogram 之间相互交叉地执行。subprogram 有多个 entry point。
   - python 中经常用 yield 来写 coroutine。 比如简单的写一个[程序](https://github.com/noonecare/python/blob/develop/grammar/coroutine_demo.py)，这个程序，有三个 coroutine（A, B, C）, A 随机给出石头剪刀布， B 也随机给出石头剪刀布， C 比较 A 和 B 谁赢了，并且记录 A 一共赢了几局。（模拟几个人打牌是最常举的 coroutine 的例子）。
-  - yield 除了表示 coroutine ， 在事件驱动模型中也常常用来写并发，比如在 Tornado 写并发操作时就用到了 yield。 twisted 中也会用到。
+  - yield 除用于 coroutine ， 在事件驱动模型中也常常用来写并发。比如在 Tornado 写并发操作时就用到了 yield。 twisted 中也会用到。
 
 ### 2.9 函数语言特性（使得一些运算变得简洁）
  - 列表表达式
@@ -78,42 +78,38 @@
 
 ### 2.10 小技巧
  - [字符串前的 r, b, u 前缀](https://github.com/noonecare/python/blob/develop/grammar/string_prefix_demo.py)：
- - 每种语言都有元字符， / 就是常用的元字符。r 前缀，表示之后的字符串都是字面量，不是元字符的含义。（晚出现的语言一般都有这样的前缀，比如 C# 中是 @）
- - u 表示是 unicode （非常明显的特点是 / 是跳脱符）。
- - b 前缀，表示是字符串的 bytes, 而不是字符串。
+ 
+ - \_\_file\_\_ 变量
+     - 表示当前文件的完整路径， 如果需要以当前源码所在的路径为基准，写相对路径，就会用到这个变量。
+     - 比如写测试用例，测试数据和测试代码的相对路径是不变的，这时候，用 \_\_file\_\_ 来加载测试数据就非常方便。
 
-### 2.11 \_\_file\_\_ 变量
- - 表示当前文件的完整路径， 如果需要以当前源码所在的路径为基准，写相对路径，就会用到这个变量。
- - 比如写测试用例，测试数据和测试代码的相对路径是不变的，这时候，用 __file__ 来加载测试数据就非常方便。
+ - slice list
+    - a[-1] 表示 a list 的最后一个元素
+    - a[m:n] 表示 a 中 m 到 n 个元素组成的 list
+    - a[1] 表示 a 中第 2 个元素
+    - zip(a, b),  a list 和 b list 配对组成的 list
 
->> - slice list
->>> - a[-1] 表示 a list 的最后一个元素
->>> - a[m:n] 表示 a 中 m 到 n 个元素组成的 list
->>> - a[1] 表示 a 中第 2 个元素
->>> - zip(a, b),  a list 和 b list 配对组成的 list
+ - dict
+    - update
+    - 有 2-tuple 组成的 list 可以直接生成 dict, dict(zip(a, b)) 如果 a, b 是 list 的话。
+    - del
 
->> - dict
->>> - update
->>> - 有 2-tuple 组成的 list 可以直接生成 dict, dict(zip(a, b)) 如果 a, b 是 list 的话。
->>> - del
+ - enumerate 函数
+    - for 循环，要索引，可以使用 enumerate 函数。
 
->> - enumerate 函数
->>> - for 循环，要索引，可以使用 enumerate 函数。
+ - tuple 赋值: a, b = 1, 2
 
->> - tuple 赋值
-a, b = 1, 2
+ - [args, kwargs](https://github.com/noonecare/python/blob/develop/grammar/args-kwargs-demo.py)
 
->> - [args, kwargs](https://github.com/noonecare/python/blob/develop/grammar/args-kwargs-demo.py)
+ - 访问权限
+    - \_ 开头的变量以及方法，不应当直接访问。
+    - \_\_ 开头的变量以及方法（ private ）， 从外部访问时，比较麻烦，不要访问这样的变量。
 
->> - 访问权限
->>> - \_ 开头的变量以及方法，不应当直接访问。
->>> - \_\_ 开头的变量以及方法（ private ）， 从外部访问时，比较麻烦，不要访问这样的变量。
-
->> - \_\_slot\_\_  [减小内存占用](https://github.com/noonecare/python/blob/develop/grammar/solt_save_mem_demo.py)
+ - \_\_slot\_\_  [减小内存占用](https://github.com/noonecare/python/blob/develop/grammar/solt_save_mem_demo.py)
 
 
 
-> - Cython: C Extension for Python
+ - Cython: C Extension for Python
 
 
 ###  常用的一些包

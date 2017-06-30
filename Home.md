@@ -45,27 +45,28 @@
              - 查找 type(a) 的 foo 属性， type(a) 属于 type 类型，按照刚才提到的搜索 type 的属性值的方式搜索 type(a) 的属性值。
 
 ### 2.4 Descriptor
-     - [descriptor 只能作为 class attribute 的值，不能作为 instance attribute 的值](http://stackoverflow.com/questions/12599972/descriptors-as-instance-attributes-in-python)。
-     - object a 中有 \_\_get\_\_, \_\_set\_\_ method, a 就是 data descriptor。
-     - object a 中有 \_\_get\_\_ method, 没有 \_\_set\_\_ method， a 就是 non-data descriptor。
-     - descriptor(比如称为 d) 经常作为另一个 object(比如记为 o) 的 attribute 的 value(这就是常常说的 d descriptor attached to object o)。 调用 descriptor 时， 比如 o.d 时，实际执行的是 d.\_\_get\_\_(o)。
-     - @property, @staticmethod, @classmethod 这三种 decorator 都是用 descriptor 和 decorator 的技术实现的。descriptor 也常常被称为 custom property。
+
+ - [descriptor 只能作为 class attribute 的值，不能作为 instance attribute 的值](http://stackoverflow.com/questions/12599972/descriptors-as-instance-attributes-in-python)。
+ - class a 中定义了 \_\_get\_\_, \_\_set\_\_ method, a 的实例就是 data descriptor。
+ - class a 中定义了 \_\_get\_\_ method, 没有定义 \_\_set\_\_ method， a 的实例就是 non-data descriptor。
+ - descriptor(比如称为 d) 经常作为另一个 object(比如记为 o) 的 attribute 的 value(这就是常常说的 d descriptor attached to object o)。 调用 descriptor 时， 比如 o.d 时，实际执行的是 d.\_\_get\_\_(o)。
+ - @property, @staticmethod, @classmethod 这三种 decorator 都是用 descriptor 和 decorator 的技术实现的。descriptor 也常常被称为 custom property。
 
 
 ### 2.5 GIL(Global Interpreter Lock)
-    - python 中的线程必须和 python 解释器运行在同一个 CPU core 上（这就是 GIL），因此 GIL python 线程没法利用多核。
-    - python 中进程不受 GIL 影响，可以利用多核。（在java 中线程就是进程。在python 以及操作系统中线程和进程不同，一个进程可以有多个线程， 线程没有独立的地址空间，进程有独立的地址空间。一个进程的变量，对于另外的进程不一定可见，这一点在多进程编程时要小心）
-    - C Extension 也不受 GIL 影响，可以使用多核。
+ - python 中的线程必须和 python 解释器运行在同一个 CPU core 上（这就是 GIL），因此 GIL python 线程没法利用多核。
+ - python 中进程不受 GIL 影响，可以利用多核。（在java 中线程就是进程。在python 以及操作系统中线程和进程不同，一个进程可以有多个线程， 线程没有独立的地址空间，进程有独立的地址空间。一个进程的变量，对于另外的进程不一定可见，这一点在多进程编程时要小心）
+ - C Extension 也不受 GIL 影响，可以使用多核。
 
 ### 2.6 Managed Context（with 语句）
-    - [进入 managed context 自动会执行 \_\_enter\_\_ 方法，从 managed context 中出来自动会执行 \_\_exit\_\_ 方法](https://github.com/noonecare/python/blob/develop/grammar/managed_context_demo.py)。
-    - 对于读写文件特别方法。 文件类的 \_\_exit\_\_ 方法一般会负责关闭文件描述符。
+ - [进入 managed context 自动会执行 \_\_enter\_\_ 方法，从 managed context 中出来自动会执行 \_\_exit\_\_ 方法](https://github.com/noonecare/python/blob/develop/grammar/managed_context_demo.py)。
+ - 对于读写文件特别方法。 文件类的 \_\_exit\_\_ 方法一般会负责关闭文件描述符。
 
 ### 2.7 异常处理: finally 后面的语句，无论放生什么情况都一定会执行。
 ### 2.8 协程(coroutine)
-     - coroutine 指的是不同的 subprogram 之间相互交叉的执行，subprogram 有多个 entry point。
-     - python 中经常用 yield 来写 coroutine。 比如简单的写一个[程序](https://github.com/noonecare/python/blob/develop/grammar/coroutine_demo.py)，这个程序，有三个 coroutine（A, B, C）, A 随机给出石头剪刀布， B 也随机给出石头剪刀布， C 比较 A 和 B 谁赢了，并且记录 A 一共赢了几局。（模拟几个人打牌是最常举的 coroutine 的例子）。
-     - yield 除了表示 coroutine ， 在事件驱动模型中也常常用来写并发，比如在 Tornado 写并发操作时就用到了 yield。 twisted 中也会用到。
+  - coroutine 指的是不同的 subprogram 之间相互交叉的执行，subprogram 有多个 entry point。
+  - python 中经常用 yield 来写 coroutine。 比如简单的写一个[程序](https://github.com/noonecare/python/blob/develop/grammar/coroutine_demo.py)，这个程序，有三个 coroutine（A, B, C）, A 随机给出石头剪刀布， B 也随机给出石头剪刀布， C 比较 A 和 B 谁赢了，并且记录 A 一共赢了几局。（模拟几个人打牌是最常举的 coroutine 的例子）。
+  - yield 除了表示 coroutine ， 在事件驱动模型中也常常用来写并发，比如在 Tornado 写并发操作时就用到了 yield。 twisted 中也会用到。
 
 ### 2.9 函数语言特性（使得一些运算变得简洁）
  - 列表表达式

@@ -30,14 +30,19 @@
 ### 2.3 [Descriptor(Key Word: Access Interception)](https://github.com/noonecare/python/tree/develop/grammar/descriptor-demo)
  - 新式类，旧式类
      - 继承之 object 的类称为新式类，python3 中所有类都是新式类（说明 python3 是纯粹的面向对象语言），Python2 中有旧式类（不是新式类的类），说明 python2 不是纯粹的面向对象语言。
- - Attribute Access:
-     - 我们访问一个 object(比如 A) 的 attribute(比如 foo)， A.foo python 会自动调用 A.\_\_getattribute\_\_("foo"), 如果 A.\_\_getattribute\_\_("foo") 没有找到 foo attribute, 会调用 A.\_\_getattr\_\_("foo")（\_\_getattr\_\_ 默认的行为是会产生异常，找不到 attribute; 重写 \_\_getattr\_\_ 可以改变这种行为）。
-     - \_\_getattribute\_\_: 可以重写 \_\_getattribute\_\_ 改变 \_\_getattribute\_\_ 的行为（不过 __getattribute__ 很少被重写，重写请慎重）。\_\_getattribute\_\_ 的默认行为为：
-     - 找当前 A 中是否有 属性 "foo"。
-     - foo 的取值可能是 descriptor, 可能不是 descriptor。 是 descriptor 的话， 可能是 data-descriptor, 可能是 nondata-descriptor。如果 foo attribute 有多个取值，那么优先取 data-descriptor 的值，然后是不是 data-descriptor 的值，最后是 nondata-descriptor 的值。 
-     - 如果上一步没有找到，找 type(A) 中是否有 "foo", 如果有调用 type(A).foo。
-     - 如果上一步没有找到，依据 mro 找 是否有 "foo", 如果有就调用。
-     - raise AttributeError。
+ - Attribute Access
+     - 存在 object a, 执行 a.foo 时，实际是上执行 a.\_\_getattribute\_\_("foo"), 如果\_\_getattribute\_\_ 找不到 "foo", 就会调用 a.\_\_getattr\_\_("foo") ，如果 \_\_getattr\_\_ 找不到 "foo", \_\_getattr\_\_ 会报异常。
+     - \_\_getattr\_\_ method 可以被重写，改变默认行为。\_\_getattribute\_\_ 也可以被重写，不过\_\_getattribute\_\_ 几乎没有人去重写它， 因为 \_\_getattribute\_\_ 就是 python access attribute 的机制。
+     - \_\_getattribute\_\_ 的详细机制如下：
+         - 如果 a 属于 type 类型
+             - 查找 a 中是否有名为 "foo" 的 data descriptor, 如果有返回这个 data descriptor 的值，如果没有继续搜索。
+             - 查看 a __dict__ 中是否有 "foo" 属性，如果有返回这个属性的值；如果没有继续搜索。
+             - 查看 a 中是否有名为 "foo" 的 non data descriptor, 如果有返回这个 non data descriptor 的值，如果没有继续搜索。
+             - 沿着 a 的 mrb 属性解析路径，找 a 的 parent class, 对于 parent class 采用和查找 a 的属性一致的方式，查找 a 的 parent class 的属性。
+             - 如果找遍 mrb 还找不到属性，就 raise AttributeError。
+         - 如果 a 不属于 type 类型。
+             - 查找 a 的 __dict__ 中是否有名为 “foo” 的属性，如果有，返回这个属性的值，如果没有，继续搜索。
+             - 查找 type(a) 的 foo 属性， type(a) 属于 type 类型，按照刚才提到的搜索 type 的属性值的方式搜索 type(a) 的属性值。
 
 ### 2.4 Descriptor
      - [descriptor 只能作为 class attribute 的值，不能作为 instance attribute 的值](http://stackoverflow.com/questions/12599972/descriptors-as-instance-attributes-in-python)。

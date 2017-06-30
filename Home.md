@@ -10,8 +10,18 @@
 ## 2. 容易误解的语法，比较有特点的语法
 ### 2.1 [装饰器/decorator](https://github.com/noonecare/python/wiki/%E8%A3%85%E9%A5%B0%E5%99%A8-decorator)
 ### 2.2 名称空间
- - import A, 如果 A 是一个 package, 那么这一步会执行 \_\_init\_\_.py 文件，把 \_\_init\_\_.py 文件中引入的变量，引入到当前的文件。
- - 包内引用 module，使用 from . import 的形式， from . 会从当前路径中找 module 引入。
+ - python 有四种方式可以引入 namespace
+     - import
+     - def
+     - class
+     - 声明变量, 比如 a = 3, 会引入 a 变量。 global a ，会引入全局变量 a。
+     - __init__.py 能把目录变成 package 也可以认为是引入了 namespace。常常会在 __init__.py 文件中写 import XXX as YY 语句。
+ - 引用包的路径
+    - .pth 文件
+    - 解释器的默认 site-packages 目录
+    - PYTHONPATH 环境变量
+ - 包内引用
+    - 包内引用 module，使用 from . import 的形式， from . 会从当前路径中找 module 引入。
 
 ### 2.3 reflect
  - \_\_dict\_\_

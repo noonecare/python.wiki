@@ -15,7 +15,7 @@
      - def
      - class
      - 声明变量, 比如 a = 3, 会引入 a 变量。 global a ，会引入全局变量 a。
-     - __init__.py 能把目录变成 package 也可以认为是引入了 namespace。常常会在 __init__.py 文件中写 import XXX as YY 语句。
+     - \_\_init\_\_.py 能把目录变成 package 也可以认为是引入了 namespace。常常会在 __init__.py 文件中写 import XXX as YY 语句。
  - 引用包的路径
     - .pth 文件
     - 解释器的默认 site-packages 目录
